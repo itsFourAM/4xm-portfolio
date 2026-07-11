@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* offset for the fixed navbar when jumping to #anchors */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-ink text-paper font-sans antialiased;
+    /* subtle base texture: a faint blueprint grid over the ink background */
+    background-image:
+      linear-gradient(to right, rgba(28, 38, 53, 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 38, 53, 0.35) 1px, transparent 1px);
+    background-size: 46px 46px;
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(53, 214, 196, 0.28);
+    color: #eafffb;
+  }
+
+  /* teal focus ring for keyboard users everywhere */
+  :focus-visible {
+    @apply outline-none ring-2 ring-signal/70 ring-offset-2 ring-offset-ink rounded-sm;
+  }
+}
+
+@layer components {
+  /* horizontal content rhythm shared by every section */
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8;
+  }
+
+  /* the teal → dawn text gradient used once, on the hero name */
+  .text-gradient {
+    @apply bg-gradient-to-r from-signal via-signal-soft to-dawn bg-clip-text text-transparent;
+  }
+}
+
+/* Slim, on-brand scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: #060910;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c2635;
+  border-radius: 9999px;
+  border: 3px solid #060910;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3648;
+}
+
+/* Respect users who prefer no motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
