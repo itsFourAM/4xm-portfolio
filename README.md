@@ -1,10 +1,10 @@
-# 4xm.dev — Personal Portfolio
+# 4xm.dev - My Personal Portfolio
 
 A static, single-page portfolio built with **React + Vite + Tailwind CSS**, designed to be **self-hosted** on an Ubuntu server behind **Nginx** and exposed publicly through a **Cloudflare Tunnel**. No backend, no database, no login — everything ships as static files in `dist/`.
 
 ---
 
-## 1. Customize your content
+## 1. Easily Customize content
 
 Almost everything lives in **one file**:
 
@@ -12,11 +12,11 @@ Almost everything lives in **one file**:
 src/data/content.js
 ```
 
-Replace the `[PLACEHOLDER]` values (name, email, GitHub, LinkedIn, dates) and edit the copy, projects, skills, and coursework arrays. The components read straight from this file, so you rarely need to touch the JSX.
+Replace the values (name, email, GitHub, LinkedIn, dates) and edit the copy, projects, skills, and coursework arrays. The components read straight from this file, so you rarely need to touch the JSX.
 
 Other quick edits:
 
-- **Résumé PDF** — drop your file at `public/resume.pdf` (the link in `content.js` points there by default).
+- **Résumé PDF** — drop a new file at `public/resume.pdf` (the link in `content.js` points there by default).
 - **Page title / meta / favicon** — `index.html` and `public/favicon.svg`.
 - **Colors & fonts** — `tailwind.config.js` (the `colors` and `fontFamily` blocks).
 
