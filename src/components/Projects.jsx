@@ -1,74 +1,79 @@
-import { Server, Bot, Network, Shield, Terminal, Route, Folder } from 'lucide-react'
-import Section from './ui/Section'
-import { projects } from '../data/content'
-
-// Map the `icon` string from content.js to a lucide component.
-const ICONS = { server: Server, bot: Bot, network: Network, shield: Shield, terminal: Terminal, route: Route }
-
-function Tag({ children }) {
-  return (
-    <span className="rounded-md border border-line bg-ink px-2 py-1 font-mono text-xs text-mist">
-      {children}
-    </span>
-  )
-}
+import SectionHeader from './SectionHeader.jsx'
+import SpotlightCard from './fx/SpotlightCard.jsx'
+import Reveal from './fx/Reveal.jsx'
+import { projects, infrastructure } from '../data/content.js'
 
 function ProjectCard({ project }) {
-  const Icon = ICONS[project.icon] || Folder
-  const wide = project.featured
-
   return (
-    <article
-      className={`group relative flex flex-col overflow-hidden rounded-xl border border-line bg-panel/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-signal/50 ${
-        wide ? 'md:col-span-2' : ''
-      }`}
+    <SpotlightCard
+      featured={project.featured}
+      className={`flex flex-col p-6 ${project.featured ? 'lg:col-span-2' : ''}`}
     >
-      {/* hover glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-signal/10 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-      />
-
-      <div className="flex items-start gap-4">
-        <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-ink text-signal transition-colors group-hover:border-signal/50">
-          <Icon size={20} />
-        </div>
-        <div className="min-w-0">
-          <h3 className="font-display text-lg font-medium text-paper">{project.title}</h3>
-          {wide && (
-            <span className="mt-1 inline-block font-mono text-xs text-dawn"># you are here</span>
-          )}
-        </div>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-disp text-xl text-paper">{project.name}</h3>
+        {project.tag && <span className="font-mono text-xs text-dawn"># {project.tag}</span>}
       </div>
-
-      <p className="mt-4 text-[15px] leading-relaxed text-mist">{project.blurb}</p>
-
-      <ul className="mt-4 space-y-1.5">
+      <p className="mt-3 leading-relaxed text-mist">{project.blurb}</p>
+      <ul className="mt-4 flex flex-col gap-1.5">
         {project.points.map((pt, i) => (
           <li key={i} className="flex gap-2 text-sm leading-relaxed text-mist">
-            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-signal-dim" />
+            <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-signal-dim" />
             {pt}
           </li>
         ))}
       </ul>
-
       <div className="mt-5 flex flex-wrap gap-2 pt-1">
         {project.stack.map((s) => (
-          <Tag key={s}>{s}</Tag>
+          <span key={s} className="chip">
+            {s}
+          </span>
         ))}
       </div>
-    </article>
+    </SpotlightCard>
+  )
+}
+
+/** The "how this site is served" panel — proof this portfolio is itself infrastructure. */
+function InfraPanel() {
+  return (
+    <SpotlightCard className="p-6 lg:col-span-2">
+      <p className="font-mono text-xs text-fog"># {infrastructure.heading.toLowerCase()}</p>
+      <p className="mt-3 max-w-3xl leading-relaxed text-mist">{infrastructure.intro}</p>
+      <ol className="mt-6 flex flex-col gap-0 font-mono text-sm">
+        {infrastructure.steps.map((s, i) => (
+          <li key={s.label} className="flex gap-3">
+            <div className="flex flex-col items-center">
+              <span className="flex h-6 w-6 items-center justify-center rounded border border-signal-dim text-xs text-signal">
+                {i + 1}
+              </span>
+              {i < infrastructure.steps.length - 1 && <span className="my-0.5 h-4 w-px bg-line" />}
+            </div>
+            <p className="pt-0.5">
+              <span className="text-paper">{s.label}</span>
+              <span className="text-fog"> — {s.detail}</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-5 font-mono text-xs text-dawn">{infrastructure.future}</p>
+    </SpotlightCard>
   )
 }
 
 export default function Projects() {
   return (
-    <Section id="projects" command="./run projects" title="Projects">
-      <div className="grid gap-5 md:grid-cols-2">
-        {projects.map((p) => (
-          <ProjectCard key={p.title} project={p} />
+    <section id="projects" className="py-20">
+      <SectionHeader command="ls ~/projects" title="Projects" />
+      <div className="grid gap-6 lg:grid-cols-2">
+        {projects.map((p, i) => (
+          <Reveal key={p.name} delay={i * 70} className={p.featured ? 'lg:col-span-2' : ''}>
+            <ProjectCard project={p} />
+          </Reveal>
         ))}
+        <Reveal delay={100} className="lg:col-span-2">
+          <InfraPanel />
+        </Reveal>
       </div>
-    </Section>
+    </section>
   )
 }

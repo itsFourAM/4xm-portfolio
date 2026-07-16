@@ -1,268 +1,250 @@
-// ─────────────────────────────────────────────────────────────────────────────
-//  SINGLE SOURCE OF TRUTH
-//  Edit everything about the site from this one file. Swap the [PLACEHOLDER]
-//  values, tweak the copy, add/remove items in the arrays — the components read
-//  straight from here, so you never have to touch the JSX to update content.
-// ─────────────────────────────────────────────────────────────────────────────
+// ============================================================
+// content.js — the single source of truth for everything on the site.
+// Edit this file to change copy, projects, skills, and links.
+// Components only render what's here; you rarely need to touch JSX.
+// ============================================================
 
-export const profile = {
+export const identity = {
   name: 'Carlos Gamez',
-  handle: '4xm', // used for the terminal prompt: 4am@4xm:~$
+  handle: '4am', // used in the terminal prompt: 4am@4xm:~$
+  host: '4xm',
   domain: '4xm.dev',
-  role: 'Cybersecurity Student',
-  // one-line roles shown under the hero name
-  roles: ['Cybersecurity Student', 'Homelab Builder', 'Self-Hosting Enthusiast'],
+  title: 'Cybersecurity Student · Homelab Builder',
   tagline:
-    'Third-year cybersecurity student who learns by building and breaking. ' +
-    'I secure Linux infrastructure, run it on my own hardware, and compete in ' +
-    'CTFs and cyber-defense competitions.',
-  location: '[Laurel, Maryland]',
-  status: 'Available for internships & opportunities',
-}
-
-// Contact + links. Leave a value as null to hide that link entirely.
-export const links = {
+    'I study cybersecurity, run my own infrastructure, and learn by breaking, hardening, and rebuilding things. This site is served from a server I administer myself.',
   email: 'cagamez@captechu.edu',
   github: 'https://github.com/itsFourAM',
   linkedin: 'https://www.linkedin.com/in/carlos-gamez-44b382351/',
-  resume: '/resume.pdf', // drop your PDF at public/resume.pdf
+  resumePdf: '[Resume PDF Link]',
 }
 
-// Short "quick facts" card in the About section.
-export const facts = [
-  { label: 'university', value: 'Capitol Technology University' },
-  { label: 'program', value: 'B.S. Cybersecurity (CAE-CD)' },
-  { label: 'cert', value: 'CompTIA Security+ (SY0-701)' },
-  { label: 'focus', value: 'Infrastructure & network security' },
-  { label: 'environment', value: 'Ubuntu · Nginx · Cloudflare Tunnel' },
+// Lines "typed" by the hero terminal on page load.
+export const bootSequence = [
+  { cmd: 'whoami', out: [`${identity.handle} — cybersecurity student @ Capitol Technology University`] },
+  {
+    cmd: 'cat ~/.profile',
+    out: [
+      'focus   = security, networking, linux, self-hosting',
+      'builds  = homelab · local AI agents · this website',
+      'status  = studying, competing, shipping',
+    ],
+  },
+  { cmd: 'uptime', out: ['served from a self-hosted Ubuntu box behind a Cloudflare Tunnel'] },
 ]
 
-export const about = [
-  'I’m a cybersecurity student at Capitol Technology University, working toward ' +
-    'a B.S. in Cybersecurity in a CAE-CD accredited program. Most of what I know ' +
-    'comes from doing: standing up servers, hardening them, and figuring out how ' +
-    'they break.',
-  'I care about the whole stack such as network configuration, firewall hardening, ' +
-    'Linux administration, and self-hosting. I run my own homelab, deploy services ' +
-    'behind Cloudflare Tunnel, and experiment with local AI agents so I can build ' +
-    'useful tooling without depending on paid APIs.',
-  'This site is one of those projects. It isn’t hosted by a platform rather, I built the ' +
-    'frontend, then deployed and served it myself from an Ubuntu server I maintain!',
-]
+export const about = {
+  paragraphs: [
+    "I'm a cybersecurity student at Capitol Technology University, working toward a B.S. in Cybersecurity in a CAE-CD accredited program. Most of what I know that actually sticks came from hands-on work: lab machines, cyber competitions, firewall configs at 2am, and infrastructure I run myself.",
+    'Outside of coursework I build and maintain a small homelab — the Ubuntu server hosting this page included. I experiment with self-hosting, network hardening, and local AI agents, with a strong preference for local-first, low-cost setups I fully control.',
+    "I'm early in my career and honest about that. What I bring is momentum: I ship real projects, I compete, and I treat every broken config as a lesson. The goal is to become a security professional who protects people, not just systems.",
+  ],
+  facts: [
+    { label: 'school', value: 'Capitol Technology University' },
+    { label: 'program', value: 'B.S. Cybersecurity (CAE-CD)' },
+    { label: 'cert', value: 'CompTIA Security+ (SY0-701)' },
+    { label: 'base', value: 'Maryland, USA' },
+  ],
+}
 
-// ── Education ────────────────────────────────────────────────────────────────
 export const education = [
   {
     school: 'Capitol Technology University',
-    degree: 'Bachelor of Science in Cybersecurity',
-    detail: 'CAE-CD accredited program',
+    credential: 'Bachelor of Science in Cybersecurity',
+    detail: 'CAE-CD accredited program (NSA/DHS Center of Academic Excellence in Cyber Defense)',
     period: 'Fall 2024 – May 2028',
-    notes: [
-      'Coursework across network security, systems administration, databases, and programming.',
-      'Active in cyber-defense competitions and CTFs through the university.',
+    points: [
+      'Coursework across network security, systems administration, databases, and programming/data structures',
+      'Active in cyber competitions and the campus Cyber Battle Lab',
     ],
   },
 ]
 
-// ── Experience ───────────────────────────────────────────────────────────────
 export const experience = [
   {
-    role: 'Lab Employee · Admin · CTF Admin',
-    org: 'Cyber Battle Lab',
+    role: 'Cyber Battle Lab — Employee, Admin & Program Support · CTF Admin',
+    org: 'Capitol Technology University',
+    sub: 'Laurel, MD',
     period: 'September 2025 – Present',
-    location: 'Laurel, MD',
     points: [
-      'Maintain and image lab workstations, keeping the environment ready for classes and events.',
-      'Build and administer Capture-the-Flag challenges and infrastructure for competitions.',
-      'Support cyber-defense competition prep and general lab operations.',
+      'Maintain and administer lab workstations and supporting infrastructure used for cybersecurity coursework and events',
+      'Support CTFs and cyber competition preparation, including environment setup and participant support',
+      'Develop technical projects and tooling that support lab operations and student programs',
     ],
   },
   {
-    role: 'Vice President',
-    org: 'Signal-9 Cybersecurity Club',
-    period: 'September 2025 – Present',
-    location: 'Capitol Technology University',
+    role: 'Vice President — Signal-9 Cybersecurity Club',
+    org: 'Capitol Technology University',
+    sub: 'Volunteer leadership',
+    period: '[Start] – Present',
     points: [
-      'Help organize practice sessions, workshops, and competition teams.',
-      'Coordinate members for CTFs and collaborative security projects.',
+      'Mentor peers and underclassmen, passing on hands-on security knowledge the same way it was passed down to me',
+      'Help organize practice sessions, workshops, and competition teams',
+      'Coordinate members for CTFs and collaborative security projects',
     ],
   },
   {
-    role: 'Educator / Guest Experience',
+    role: 'Educator / Guest Experience Sales Associate',
     org: 'Lululemon',
-    period: 'August 2025 – Present',
-    location: 'Annapolis, MD',
+    sub: 'Annapolis, MD',
+    period: '[Start] – Present',
     points: [
-      'Deliver a high standard of guest experience in a fast-paced retail floor.',
-      'Balance a customer-facing role alongside a full course load and lab work.',
+      'Deliver guest-facing service in a fast-paced retail environment — communication practice that transfers directly to teamwork and incident response',
+      'Handle product education, floor operations, and day-to-day problem solving with customers',
     ],
   },
 ]
 
-// ── Certifications ───────────────────────────────────────────────────────────
-export const certifications = [
-  { name: 'CompTIA Security+ (SY0-701)', issuer: 'CompTIA', year: '[Year]' },
-]
-
-// ── Competitions ─────────────────────────────────────────────────────────────
-export const competitions = [
-  'MACCDC',
-  'eCitadel',
-  'HiveStorm',
-  'MAGIC CTF',
-  'Emagine CTF',
-]
-
-// ── Projects ─────────────────────────────────────────────────────────────────
-// `featured: true` renders the wide, highlighted card (used for this website).
-// `icon` maps to a lucide-react icon name — see Projects.jsx for the mapping.
 export const projects = [
   {
-    featured: true,
-    icon: 'server',
-    title: 'This Website — Self-Hosted Portfolio',
+    name: 'Self-Hosted Portfolio Website',
+    featured: true, // gets the "# you are here" treatment
+    tag: 'you are here',
     blurb:
-      'The site you’re reading. Not hosted by a platform: I own every layer, ' +
-      'from the React frontend down to the server it runs on.',
-    stack: [
-      'React + Vite',
-      'Tailwind CSS',
-      'Ubuntu Server (VM)',
-      'Nginx',
-      'Cloudflare Tunnel',
-      'Custom domain',
-    ],
+      'The site you are reading — a static React frontend I designed, built, and deployed on my own infrastructure. No shared hosting, no PaaS: an Ubuntu Server VM serving files through Nginx, published safely with a Cloudflare Tunnel so nothing on my network is exposed directly.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Ubuntu Server', 'Nginx', 'Cloudflare Tunnel'],
     points: [
-      'Built as a static single-page app and served by Nginx from /var/www/4xm.',
-      'Exposed publicly through a Cloudflare Tunnel — no router ports forwarded.',
-      'Firewall-hardened host; planned migration to dedicated physical hardware.',
+      'Ubuntu Server VM with firewall hardening (UFW) and SSH lockdown',
+      'Nginx static file serving from a Vite production build',
+      'Cloudflare Tunnel for public exposure — zero router port forwarding',
+      'Custom domain (4xm.dev) with DNS managed through Cloudflare',
+      'Planned migration to a dedicated physical server with no frontend changes',
     ],
   },
   {
-    icon: 'bot',
-    title: 'OpenClaw — Local AI Agent',
+    name: 'OpenClaw Local AI Agent',
     blurb:
-      'A low-cost/no-cost personal AI assistant that runs on my own hardware ' +
-      'instead of a paid API.',
-    stack: ['Ollama', 'Local LLMs', 'Telegram bot', 'SearXNG'],
+      'An ongoing experiment in running a genuinely useful AI assistant with zero recurring cost: local LLMs on my own hardware, wired into real tools.',
+    stack: ['Ollama', 'Local LLMs', 'SearXNG', 'Telegram Bot', 'Ubuntu'],
     points: [
-      'Runs local models through Ollama for private, offline-capable inference.',
-      'Telegram bot integration for a simple chat interface from anywhere.',
-      'SearXNG wired in for live web search and current-events lookups.',
+      'Local model serving with Ollama on a dedicated Ubuntu machine',
+      'Self-hosted SearXNG instance for private web search on current events',
+      'Telegram bot integration for chat access from anywhere',
+      'Goal: a low-cost / no-cost agent workflow that stays on hardware I control',
     ],
   },
   {
-    icon: 'network',
-    title: 'Personal Web Server / Homelab',
+    name: 'Personal Web Server / Homelab',
     blurb:
-      'The infrastructure everything else runs on — a self-hosted Linux ' +
-      'environment I administer end to end.',
-    stack: ['Linux', 'DNS / domain', 'Cloudflare Tunnel', 'systemd'],
+      'The infrastructure layer under everything else I build — self-hosted services on Linux, administered end to end.',
+    stack: ['Linux', 'Nginx', 'Cloudflare', 'DNS', 'Virtualization'],
     points: [
-      'Linux server administration: users, services, updates, and backups.',
-      'DNS and custom-domain setup pointed at self-hosted services.',
-      'Secure public exposure through Cloudflare Tunnel instead of open ports.',
+      'Linux server administration: users, services, updates, logs, backups',
+      'DNS and custom domain setup for public-facing services',
+      'Secure public exposure through Cloudflare Tunnel instead of open ports',
+      'Testbed for hosting, monitoring, and hardening experiments',
     ],
   },
   {
-    icon: 'shield',
-    title: 'Cyber Competition Firewall Hardening',
+    name: 'Cyber Competition Firewall Hardening',
     blurb:
-      'Firewall work for cyber-defense competitions — keeping scored services ' +
-      'alive under active pressure.',
-    stack: ['pfSense', 'Packet filtering', 'NAT'],
+      'Defensive firewall work under competition pressure: keep scored services alive while locking everything else down.',
+    stack: ['pfSense', 'Packet Filtering', 'NAT', 'Traffic Analysis'],
     points: [
-      'pfSense configuration, packet filtering, and NAT/rule analysis.',
-      'Backup verification and traffic visibility for fast incident response.',
-      'Preserved scored services while tightening the ruleset.',
+      'pfSense configuration and rule auditing during timed competition rounds',
+      'Packet filtering and NAT/rules analysis to close unnecessary exposure',
+      'Backup verification so a bad change never becomes a lost round',
+      'Traffic visibility and reporting to catch anomalies early',
+      'Scored service preservation — security changes that never break uptime',
     ],
   },
   {
-    icon: 'terminal',
-    title: 'Ubuntu Server Hardening',
+    name: 'Ubuntu Server Hardening',
     blurb:
-      'A repeatable checklist for locking down a fresh Ubuntu host before it ' +
-      'ever faces the internet.',
-    stack: ['UFW', 'Fail2ban', 'SSH', 'auditd'],
+      'A repeatable baseline for taking a fresh Ubuntu install to a defensible state — developed on my own servers, applied in labs and competitions.',
+    stack: ['Ubuntu', 'UFW', 'SSH', 'Fail2ban', 'Log Analysis'],
     points: [
-      'UFW firewall rules, SSH hardening, and user/permission auditing.',
-      'Service and open-port review to shrink the attack surface.',
-      'Log analysis and a verified backup routine.',
+      'UFW firewall rules with a default-deny posture',
+      'SSH hardening: key-based auth, no root login, tightened configs',
+      'User and privilege auditing; removal of unneeded accounts',
+      'Service and open-port review to shrink the attack surface',
+      'Log analysis and backup routines as standing practice',
     ],
   },
   {
-    icon: 'route',
-    title: 'Networking Labs',
+    name: 'Networking Labs',
     blurb:
-      'Hands-on network engineering labs covering the routing and switching ' +
-      'fundamentals behind secure networks.',
-    stack: ['Cisco Packet Tracer', 'VLANs', 'OSPF', 'ACLs'],
+      'A body of Cisco Packet Tracer lab work covering the routing and switching fundamentals that everything else depends on.',
+    stack: ['Cisco Packet Tracer', 'VLANs', 'OSPF', 'EIGRP', 'ACLs'],
     points: [
-      'VLANs, inter-VLAN routing, and NAT/PAT across multi-campus topologies.',
-      'Access control lists and dynamic routing with OSPF and EIGRP.',
-      'VPN / GRE tunneling concepts, documented in APA-format lab reports.',
+      'VLAN segmentation and inter-VLAN routing across multi-switch topologies',
+      'NAT/PAT configuration for address translation scenarios',
+      'ACLs for traffic control and basic security policy',
+      'Dynamic routing with OSPF and EIGRP, plus static routing designs',
+      'VPN/GRE tunneling concepts and multi-campus network design',
     ],
   },
 ]
 
-// ── Skills (grouped) ─────────────────────────────────────────────────────────
-export const skillGroups = [
-  {
-    category: 'Cybersecurity',
-    items: ['Firewall Hardening', 'CTFs', 'Cyber Defense', 'Security+', 'Log Analysis'],
-  },
-  {
-    category: 'Networking',
-    items: ['VLANs', 'Inter-VLAN Routing', 'NAT / PAT', 'ACLs', 'OSPF', 'EIGRP', 'Cisco Packet Tracer'],
-  },
-  {
-    category: 'Linux / SysAdmin',
-    items: ['Linux', 'Ubuntu Server', 'UFW', 'Fail2ban', 'SSH Hardening', 'systemd', 'Bash'],
-  },
-  {
-    category: 'Web / Self-Hosting',
-    items: ['Nginx', 'Cloudflare Tunnel', 'pfSense', 'DNS', 'Docker (basics)', 'VMware'],
-  },
-  {
-    category: 'Programming',
-    items: ['C++', 'HTML / CSS', 'JavaScript', 'React', 'Tailwind CSS', 'Data Structures'],
-  },
-  {
-    category: 'AI / Tooling',
-    items: ['Ollama', 'Local LLMs', 'SearXNG', 'Git / GitHub'],
-  },
-]
-
-// ── Coursework ───────────────────────────────────────────────────────────────
 export const coursework = [
   {
     area: 'Networking',
-    topics: ['Routing & switching', 'VLANs & subnetting', 'Network security', 'Packet Tracer labs'],
+    items: ['VLAN/VTP labs', 'Static & dynamic routing', 'Multi-campus network design', 'NAT, ACLs, OSPF/EIGRP'],
   },
   {
     area: 'Cybersecurity',
-    topics: ['Security fundamentals', 'Firewalls & hardening', 'Incident response', 'CTF practice'],
+    items: ['Firewall configuration', 'System hardening', 'Security tooling & analysis', 'Competition defense'],
   },
   {
     area: 'Databases',
-    topics: ['Schema normalization', 'SQL', 'Sequences & triggers', 'Data modeling'],
+    items: ['SQL design & queries', 'Schema normalization', 'Multi-checkpoint database projects'],
   },
   {
     area: 'Programming & Data Structures',
-    topics: ['C++ / OOP', 'Linked lists', 'Stacks & queues', 'Sorting algorithms'],
+    items: ['C++ (OOP, linked lists, sorting)', 'Custom stack/queue with iterators', 'Client-management systems'],
   },
   {
     area: 'Systems Administration',
-    topics: ['Linux administration', 'Server hardening', 'User & service management', 'Backups'],
+    items: ['Linux server management', 'Virtualization (VMware)', 'Service deployment & monitoring'],
   },
 ]
 
-// Nav order — the id must match the <section id="..."> in App.jsx
-export const navItems = [
-  { id: 'about', label: 'about' },
-  { id: 'experience', label: 'experience' },
-  { id: 'projects', label: 'projects' },
-  { id: 'skills', label: 'skills' },
-  { id: 'coursework', label: 'coursework' },
-  { id: 'contact', label: 'contact' },
+export const skills = [
+  {
+    category: 'Cybersecurity',
+    items: ['Firewall hardening', 'pfSense', 'System hardening', 'CTF / competition defense', 'Log analysis', 'Fail2ban'],
+  },
+  {
+    category: 'Networking',
+    items: ['Cisco Packet Tracer', 'VLANs', 'NAT/PAT', 'ACLs', 'OSPF', 'EIGRP', 'Routing & switching'],
+  },
+  {
+    category: 'Linux / SysAdmin',
+    items: ['Linux', 'Ubuntu Server', 'UFW', 'SSH hardening', 'User auditing', 'Backups', 'VMware'],
+  },
+  {
+    category: 'Web / Self-Hosting',
+    items: ['Nginx', 'Cloudflare Tunnel', 'DNS / domains', 'Static site deployment', 'Homelab infrastructure'],
+  },
+  {
+    category: 'Programming',
+    items: ['C++', 'JavaScript', 'HTML/CSS', 'React', 'Tailwind CSS', 'Data structures'],
+  },
+  {
+    category: 'Tools & Platforms',
+    items: ['Git / GitHub', 'Docker (basics)', 'Ollama', 'Local LLMs', 'SearXNG', 'Vite'],
+  },
+]
+
+export const infrastructure = {
+  heading: 'How this site is served',
+  intro:
+    "This portfolio isn't hosted on Vercel or Netlify — it's a project in itself. The request you made to load this page traveled through infrastructure I built and administer:",
+  steps: [
+    { label: 'Browser', detail: `you request ${identity.domain}` },
+    { label: 'Cloudflare', detail: 'DNS + TLS termination at the edge' },
+    { label: 'Cloudflare Tunnel', detail: 'outbound-only connection — no ports forwarded on my network' },
+    { label: 'Ubuntu Server VM', detail: 'hardened with UFW, SSH lockdown, and user auditing' },
+    { label: 'Nginx', detail: 'serves the static Vite build from /var/www/4xm' },
+  ],
+  future:
+    'Planned next step: migration to a dedicated physical Ubuntu server — same frontend, same pipeline, more metal.',
+}
+
+export const nav = [
+  { label: 'about', href: '#about' },
+  { label: 'experience', href: '#experience' },
+  { label: 'projects', href: '#projects' },
+  { label: 'coursework', href: '#coursework' },
+  { label: 'skills', href: '#skills' },
+  { label: 'contact', href: '#contact' },
 ]

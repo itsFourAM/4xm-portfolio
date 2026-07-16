@@ -1,47 +1,42 @@
-import { Mail, Github, Linkedin, FileText, ArrowUpRight } from 'lucide-react'
-import Section from './ui/Section'
-import { links } from '../data/content'
+import { Mail, Github, Linkedin, FileText } from 'lucide-react'
+import SectionHeader from './SectionHeader.jsx'
+import SpotlightCard from './fx/SpotlightCard.jsx'
+import Reveal from './fx/Reveal.jsx'
+import { identity } from '../data/content.js'
 
-// Built from links in content.js. `null` values are skipped automatically.
-const channels = [
-  { key: 'email', label: 'Email', icon: Mail, value: links.email, href: `mailto:${links.email}`, external: false },
-  { key: 'github', label: 'GitHub', icon: Github, value: links.github, href: links.github, external: true },
-  { key: 'linkedin', label: 'LinkedIn', icon: Linkedin, value: links.linkedin, href: links.linkedin, external: true },
-  { key: 'resume', label: 'Résumé (PDF)', icon: FileText, value: 'Download', href: links.resume, external: true },
-].filter((c) => links[c.key])
+const links = [
+  { label: 'email', value: identity.email, href: `mailto:${identity.email}`, Icon: Mail },
+  { label: 'github', value: identity.github, href: identity.github, Icon: Github },
+  { label: 'linkedin', value: identity.linkedin, href: identity.linkedin, Icon: Linkedin },
+  { label: 'resume', value: 'resume.pdf', href: identity.resumePdf, Icon: FileText },
+]
 
 export default function Contact() {
   return (
-    <Section id="contact" command="./contact --help" title="Get in Touch">
-      <p className="max-w-2xl text-[15px] leading-relaxed text-mist">
-        Open to internships, cybersecurity roles, and collaboration on homelab or
-        self-hosting projects. The fastest way to reach me is email — or connect on
-        the links below.
+    <section id="contact" className="py-20">
+      <SectionHeader command="ping -c1 me" title="Contact" />
+      <p className="max-w-xl leading-relaxed text-mist">
+        Open to internships, cyber competition collaboration, and conversations about
+        security, homelabs, or self-hosting. No contact form here — this is a static
+        site by design. Reach out directly:
       </p>
-
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {channels.map(({ key, label, icon: Icon, value, href, external }) => (
-          <a
-            key={key}
-            href={href}
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-            className="group flex items-center gap-4 rounded-xl border border-line bg-panel/60 p-5 transition-all hover:-translate-y-0.5 hover:border-signal/50"
-          >
-            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line bg-ink text-signal transition-colors group-hover:border-signal/50">
-              <Icon size={20} />
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="font-mono text-xs uppercase tracking-widest text-fog">{label}</p>
-              <p className="truncate text-sm text-paper">{value}</p>
-            </div>
-            <ArrowUpRight
-              size={18}
-              className="text-fog transition-colors group-hover:text-signal"
-            />
-          </a>
+        {links.map(({ label, value, href, Icon }, i) => (
+          <Reveal key={label} delay={i * 60}>
+            <a href={href} className="group block">
+              <SpotlightCard className="flex items-center gap-4 p-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded border border-line text-signal transition-colors group-hover:border-signal">
+                  <Icon size={17} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-mono text-xs text-fog">{label}</span>
+                  <span className="block truncate font-mono text-sm text-paper">{value}</span>
+                </span>
+              </SpotlightCard>
+            </a>
+          </Reveal>
         ))}
       </div>
-    </Section>
+    </section>
   )
 }

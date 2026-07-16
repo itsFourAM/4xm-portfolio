@@ -1,201 +1,142 @@
-# 4xm.dev - My Personal Portfolio
+# 4xm.dev — personal portfolio
 
-A static, single-page portfolio built with **React + Vite + Tailwind CSS**, designed to be **self-hosted** on an Ubuntu server behind **Nginx** and exposed publicly through a **Cloudflare Tunnel**. No backend, no database, no login — everything ships as static files in `dist/`.
+Static React + Vite + Tailwind portfolio, designed to be self-hosted on Ubuntu
+Server with Nginx, published through a Cloudflare Tunnel (no port forwarding).
 
----
+## Editing content
 
-## 1. Easily Customize content
-
-Almost everything lives in **one file**:
+Almost everything on the site — name, links, projects, skills, coursework,
+resume entries — lives in **one file**:
 
 ```
 src/data/content.js
 ```
 
-Replace the values (name, email, GitHub, LinkedIn, dates) and edit the copy, projects, skills, and coursework arrays. The components read straight from this file, so you rarely need to touch the JSX.
+Search that file for `[Your Name]`, `[Your Email]`, `[GitHub URL]`,
+`[LinkedIn URL]`, `[Resume PDF Link]`, `[Graduation Term]`, and `[Start]`
+and replace them with real values. Components read from this file, so you
+rarely need to touch JSX to update content.
 
-Other quick edits:
+To change the accent color, edit the `signal` block in `tailwind.config.js`
+(and the stroke color in `public/favicon.svg` to match).
 
-- **Résumé PDF** — drop a new file at `public/resume.pdf` (the link in `content.js` points there by default).
-- **Page title / meta / favicon** — `index.html` and `public/favicon.svg`.
-- **Colors & fonts** — `tailwind.config.js` (the `colors` and `fontFamily` blocks).
+## Local development
 
----
-
-## 2. Install and run locally
-
-Requires **Node.js 18+** (`node -v` to check).
+Requires Node.js 18+.
 
 ```bash
-# install dependencies
 npm install
-
-# start the dev server (hot reload)
-npm run dev
+npm run dev        # dev server at http://localhost:5173
 ```
 
-Open the URL Vite prints (default `http://localhost:5173`). Because `host: true` is set in `vite.config.js`, you can also reach it from another machine on your LAN at `http://<vm-ip>:5173` while developing on the VM.
-
----
-
-## 3. Build for production
+## Production build
 
 ```bash
-npm run build
+npm run build      # outputs static files to dist/
+npm run preview    # optional: serve the built dist/ locally to verify
 ```
 
-This outputs the finished static site to `dist/`. To sanity-check the production build locally before deploying:
+The build is fully static — no backend, no database, no external API calls.
+Fonts are bundled locally, so the site makes zero third-party requests.
+
+## Deploying to Nginx (Ubuntu)
+
+### One-time server setup
 
 ```bash
-npm run preview
-```
-
----
-
-## 4. Deploy to Nginx on Ubuntu
-
-Target directory: `/var/www/4xm`
-
-```bash
-# one-time: create the web root
+sudo apt update && sudo apt install -y nginx rsync
 sudo mkdir -p /var/www/4xm
-
-# copy the build output (run from the project folder after `npm run build`)
-sudo cp -r dist/* /var/www/4xm/
-
-# set sane ownership/permissions
-sudo chown -R www-data:www-data /var/www/4xm
-sudo find /var/www/4xm -type d -exec chmod 755 {} \;
-sudo find /var/www/4xm -type f -exec chmod 644 {} \;
 ```
 
-Create an Nginx server block at `/etc/nginx/sites-available/4xm`:
+Create the site config at `/etc/nginx/sites-available/4xm`:
 
 ```nginx
 server {
+    # Cloudflare Tunnel connects to this port locally; nothing is exposed
+    # to the internet directly, so plain HTTP on localhost is fine here.
     listen 80;
-    server_name 4xm.dev www.4xm.dev;   # change if your domain changes
+    server_name 4xm.dev www.4xm.dev;
 
     root /var/www/4xm;
     index index.html;
 
-    # SPA fallback — always serve index.html for unknown routes
+    # Single-page app: always fall back to index.html
     location / {
         try_files $uri $uri/ /index.html;
     }
 
-    # cache the fingerprinted assets aggressively; never cache index.html
+    # Long cache for hashed build assets
     location /assets/ {
-        expires 1y;
-        add_header Cache-Control "public, immutable";
-    }
-    location = /index.html {
-        add_header Cache-Control "no-cache";
+        add_header Cache-Control "public, max-age=31536000, immutable";
     }
 
-    # a few basic hardening headers
+    # Basic hardening headers
     add_header X-Content-Type-Options "nosniff" always;
-    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Frame-Options "DENY" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 }
 ```
 
-Enable it and reload:
+Enable it:
 
 ```bash
 sudo ln -s /etc/nginx/sites-available/4xm /etc/nginx/sites-enabled/
-sudo nginx -t          # test config
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+### Publishing a build
+
+From the project root on the server:
+
+```bash
+chmod +x deploy.sh   # first time only
+./deploy.sh
+```
+
+Or manually:
+
+```bash
+npm run build
+sudo rsync -a --delete dist/ /var/www/4xm/
 sudo systemctl reload nginx
 ```
 
-> Because Nginx already serves TLS through Cloudflare, this block listens on plain `:80` locally and lets the tunnel handle HTTPS at the edge. If you later expose Nginx directly, add a `listen 443 ssl;` block with your certs.
+### Cloudflare Tunnel
 
----
-
-## 5. Cloudflare Tunnel (public access, no port forwarding)
-
-If `cloudflared` is already installed and authenticated, point a tunnel at the local Nginx:
-
-```bash
-# create a tunnel (once)
-cloudflared tunnel create 4xm
-
-# route your hostname to it
-cloudflared tunnel route dns 4xm 4xm.dev
-```
-
-Example `~/.cloudflared/config.yml`:
+Point your tunnel's public hostname (`4xm.dev`) at the local Nginx service:
 
 ```yaml
-tunnel: 4xm
-credentials-file: /home/<user>/.cloudflared/<tunnel-id>.json
-
+# ~/.cloudflared/config.yml
 ingress:
   - hostname: 4xm.dev
     service: http://localhost:80
   - service: http_status:404
 ```
 
-Run it as a service so it survives reboots:
+TLS terminates at Cloudflare's edge; the tunnel is outbound-only, so no
+router ports are forwarded and UFW can stay locked down (SSH from LAN only,
+if you like — the tunnel doesn't need any inbound rules).
 
-```bash
-sudo cloudflared service install
-sudo systemctl enable --now cloudflared
-```
+## Migration notes
 
-No router ports are opened — Cloudflare handles ingress and TLS.
-
----
-
-## 6. Redeploy after changes
-
-```bash
-git pull                       # if you version this repo
-npm install                    # only if dependencies changed
-npm run build
-sudo rm -rf /var/www/4xm/*
-sudo cp -r dist/* /var/www/4xm/
-sudo chown -R www-data:www-data /var/www/4xm
-```
-
-A small `deploy.sh` wrapping those last lines is a handy next step.
-
----
-
-## Migrating to a dedicated server later
-
-The frontend is fully portable — nothing is hard-coded to a specific host, and `base: './'` in `vite.config.js` keeps asset paths relative. To move to new hardware: copy the repo, `npm install && npm run build`, deploy `dist/` to `/var/www/4xm`, and re-create the Nginx block + tunnel. If the **domain** changes, update `server_name` in Nginx, the tunnel hostname, and the display values in `index.html` / `src/data/content.js`.
-
----
+The Vite config uses a relative `base`, so the same `dist/` output works
+unchanged after migrating to a dedicated physical server or even a new
+domain — just update DNS/tunnel config and rerun `deploy.sh`. The domain
+only appears as *content* in `src/data/content.js`, not in build config.
 
 ## Project structure
 
 ```
-4xm-portfolio/
-├── index.html
-├── package.json
-├── vite.config.js
-├── tailwind.config.js
-├── postcss.config.js
-├── public/
-│   ├── favicon.svg
-│   └── resume.pdf        ← add your own
-└── src/
-    ├── main.jsx
-    ├── App.jsx
-    ├── index.css
-    ├── data/
-    │   └── content.js     ← edit everything here
-    └── components/
-        ├── Navbar.jsx
-        ├── Hero.jsx
-        ├── About.jsx
-        ├── Experience.jsx
-        ├── Projects.jsx
-        ├── Skills.jsx
-        ├── Coursework.jsx
-        ├── Contact.jsx
-        ├── Footer.jsx
-        └── ui/
-            └── Section.jsx
+├── public/favicon.svg        # terminal-prompt mark
+├── src/
+│   ├── data/content.js       # ← all copy and data lives here
+│   ├── components/           # Navbar, Hero, About, Experience, Projects,
+│   │                         #  Coursework, Skills, Contact, Footer,
+│   │                         #  SectionHeader (shell-prompt headers)
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css             # palette helpers, terminal cursor, focus styles
+├── deploy.sh                 # build + rsync to /var/www/4xm + reload Nginx
+├── tailwind.config.js        # "4am" palette (edit `signal` to re-accent)
+└── vite.config.js
 ```

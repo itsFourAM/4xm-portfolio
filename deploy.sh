@@ -1,23 +1,19 @@
 #!/usr/bin/env bash
 # Build the site and publish it to the Nginx web root.
-# Usage:  ./deploy.sh
+# Usage: ./deploy.sh   (run from the project root on the server)
 set -euo pipefail
 
-WEBROOT="/var/www/4xm"
+WEB_ROOT="/var/www/4xm"
 
-echo "==> Building production bundle..."
+echo "[1/3] Building production bundle..."
 npm run build
 
-echo "==> Publishing to ${WEBROOT} ..."
-sudo mkdir -p "${WEBROOT}"
-sudo rm -rf "${WEBROOT:?}"/*
-sudo cp -r dist/* "${WEBROOT}/"
+echo "[2/3] Publishing dist/ -> ${WEB_ROOT}"
+sudo mkdir -p "${WEB_ROOT}"
+sudo rsync -a --delete dist/ "${WEB_ROOT}/"
+sudo chown -R www-data:www-data "${WEB_ROOT}"
 
-echo "==> Fixing ownership/permissions..."
-sudo chown -R www-data:www-data "${WEBROOT}"
-sudo find "${WEBROOT}" -type d -exec chmod 755 {} \;
-sudo find "${WEBROOT}" -type f -exec chmod 644 {} \;
-
-echo "==> Done. Reloading Nginx..."
+echo "[3/3] Reloading Nginx..."
 sudo nginx -t && sudo systemctl reload nginx
-echo "==> Deployed."
+
+echo "Done. Site published to ${WEB_ROOT}."

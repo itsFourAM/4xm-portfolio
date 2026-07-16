@@ -1,34 +1,30 @@
-import Section from './ui/Section'
-import { about, facts } from '../data/content'
+import SectionHeader from './SectionHeader.jsx'
+import { about } from '../data/content.js'
 
 export default function About() {
   return (
-    <Section id="about" command="cat about.md" title="About">
-      <div className="grid gap-10 lg:grid-cols-5">
-        {/* prose */}
-        <div className="space-y-4 lg:col-span-3">
-          {about.map((p, i) => (
-            <p key={i} className="text-[15px] leading-relaxed text-mist">
+    <section id="about" className="py-20">
+      <SectionHeader command="cat about.md" title="About" />
+      <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+        <div className="flex flex-col gap-5">
+          {about.paragraphs.map((p, i) => (
+            <p key={i} className="leading-relaxed text-mist">
               {p}
             </p>
           ))}
         </div>
-
-        {/* quick facts, styled as a config block */}
-        <div className="lg:col-span-2">
-          <div className="rounded-xl border border-line bg-panel/60 p-5">
-            <p className="mb-4 font-mono text-xs text-fog"># quick facts</p>
-            <dl className="space-y-3 font-mono text-sm">
-              {facts.map((f) => (
-                <div key={f.label} className="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-                  <dt className="w-28 shrink-0 text-signal-dim">{f.label}</dt>
-                  <dd className="text-paper">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        <div className="card h-fit p-5">
+          <p className="mb-4 font-mono text-xs text-fog"># quick facts</p>
+          <dl className="flex flex-col gap-3">
+            {about.facts.map((f) => (
+              <div key={f.label} className="flex gap-3 font-mono text-sm">
+                <dt className="w-20 shrink-0 text-signal">{f.label}</dt>
+                <dd className="text-mist">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
-    </Section>
+    </section>
   )
 }

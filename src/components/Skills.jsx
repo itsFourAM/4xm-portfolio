@@ -1,32 +1,28 @@
-import Section from './ui/Section'
-import { skillGroups } from '../data/content'
+import SectionHeader from './SectionHeader.jsx'
+import SpotlightCard from './fx/SpotlightCard.jsx'
+import Reveal from './fx/Reveal.jsx'
+import { skills } from '../data/content.js'
 
 export default function Skills() {
   return (
-    <Section id="skills" command="cat skills.json" title="Skills">
+    <section id="skills" className="py-20">
+      <SectionHeader command="which --all" title="Skills" />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {skillGroups.map((group) => (
-          <div
-            key={group.category}
-            className="rounded-xl border border-line bg-panel/60 p-5 transition-colors hover:border-line/80"
-          >
-            <h3 className="mb-4 flex items-center gap-2 font-mono text-sm text-signal">
-              <span className="text-fog">#</span>
-              {group.category}
-            </h3>
-            <ul className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="rounded-md border border-line bg-ink px-2.5 py-1 text-xs text-mist transition-colors hover:border-signal/40 hover:text-paper"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+        {skills.map((group, i) => (
+          <Reveal key={group.category} delay={i * 70}>
+            <SpotlightCard className="h-full p-5">
+              <h3 className="font-mono text-sm text-signal">{group.category}</h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {group.items.map((s) => (
+                  <span key={s} className="chip transition-colors duration-150 hover:border-signal-dim hover:text-paper">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </SpotlightCard>
+          </Reveal>
         ))}
       </div>
-    </Section>
+    </section>
   )
 }
